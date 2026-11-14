@@ -11,6 +11,7 @@ public class RegisterExpenseService implements RegisterExpense {
 
     @Override
     public void register(User user) {
+        //create expense
         System.out.print("Description:");
         String description = InputUtils.returnString();
 
@@ -21,16 +22,18 @@ public class RegisterExpenseService implements RegisterExpense {
         double value = InputUtils.returnDouble();
         InputUtils.returnString();
 
-        if (!description.isBlank() && value > 0) {
+        if (!description.isBlank() && !category.isBlank() && value > 0) {
             //Expense registration with (Description, Category, Value, Monthly Limit, Current Data)
-            Expense expense = new Expense(description, category, value, LocalDate.now());
+            Expense expense = new Expense(description.strip(), category.strip(), value, LocalDate.now());
             user.reduceLimitMonth(value);
 
             user.getExpenseRepository().addExpense(expense);
             return;
         }
 
-        System.out.println("It is not possible to enter numbers equal to or below zero.");
+        System.out.println(
+                "It is not possible to enter numbers equal to or below zero. \n" +
+                        "or category and description empty.");
         register(user);
     }
 }

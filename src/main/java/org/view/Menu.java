@@ -4,9 +4,10 @@ import org.utils.InputUtils;
 
 public class Menu {
 
-    public static int menuList() {
+    public static byte menuList() {
         System.out.print(
-                """
+                """     
+                        ----------------------------
                         0: Exit\
                         
                         1: register expense\
@@ -15,9 +16,12 @@ public class Menu {
                         
                         3: Show expenses\
                         
-                        4: Show limit
+                        4: Edit expense\
+                        
+                        5: Show limit
+                        ----------------------------
                         Option:""");
 
-        return InputUtils.returnInt();
+        return InputUtils.returnByte();
     }
 }

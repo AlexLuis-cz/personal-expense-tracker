@@ -20,6 +20,16 @@ public class InputUtils {
         return INPUT.nextLine();
     }
 
+    public static byte returnByte() {
+        try {
+            return INPUT.nextByte();
+        } catch (InputMismatchException e) {
+            System.out.println("Enter a correct value");
+            INPUT.nextLine();
+        }
+        return returnByte();
+    }
+
     public static double returnDouble() {
         try {
             return INPUT.nextDouble();
@@ -29,5 +39,4 @@ public class InputUtils {
         }
         return returnDouble();
     }
-
 }

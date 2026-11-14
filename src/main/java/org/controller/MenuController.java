@@ -3,6 +3,7 @@ package org.controller;
 import org.models.User;
 import org.repository.ExpenseRepository;
 import org.services.AuthService;
+import org.services.EditExpenseService;
 import org.services.RegisterExpenseService;
 import org.services.RemoveExpenseService;
 import org.utils.InputUtils;
@@ -13,6 +14,7 @@ public class MenuController {
     private final RemoveExpenseService removeExpenseService = new RemoveExpenseService();
     private final AuthService AuthService = new AuthService();
     private final ExpenseRepository expenseRepository = new ExpenseRepository();
+    private final EditExpenseService editExpenseService = new EditExpenseService();
 
     public void menuAuth() {
         User user = AuthService.createAccount();
@@ -20,7 +22,7 @@ public class MenuController {
     }
 
     public void menu(User user) {
-        int optionMenu = 1;
+        byte optionMenu = 1;
 
         while (optionMenu != 0) {
             optionMenu = Menu.menuList();
@@ -33,12 +35,15 @@ public class MenuController {
                     registerExpenseService.register(user);
                     break;
                 case 2:
-                    removeExpenseService.removeExpense(user);
+                    removeExpenseService.removeExpense(user, user.getExpenseRepository());
                     break;
                 case 3:
-                    expenseRepository.listExpenses(user);
+                    expenseRepository.listExpenses(user.getExpenseRepository());
                     break;
                 case 4:
+                    editExpenseService.edit(user, user.getExpenseRepository());
+                    break;
+                case 5:
                     System.out.print(user);
                     break;
                 default:

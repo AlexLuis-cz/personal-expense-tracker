@@ -9,8 +9,7 @@ import java.util.List;
 public class ExpenseRepository {
     private final List<Expense> expenses = new ArrayList<Expense>();
 
-    //Setters
-
+    //Add
     public void addExpense(Expense expense) {
         this.expenses.add(expense);
     }
@@ -20,27 +19,27 @@ public class ExpenseRepository {
         return expenses;
     }
 
-    public void listExpenses(User user) {
-        if (user.getExpenseRepository().expenses.isEmpty()) {
+    public void listExpenses(ExpenseRepository expenseRepository) {
+        int counter = 0;
+
+        if (expenseRepository.expenses.isEmpty()) {
             System.out.println("No expense registered.");
             return;
         }
 
-        int counter = 0;
-        Expense mostExpense = user.getExpenseRepository().expenses.get(0);
+        Expense mostExpense = expenseRepository.expenses.get(0);
 
         System.out.println("-------");
         System.out.println("Expense:");
-        for (Expense expense : user.getExpenseRepository().getExpenses()) {
+        for (Expense expense : expenseRepository.getExpenses()) {
             System.out.println(++counter + ". " + expense);
 
             if (expense.getValue() > mostExpense.getValue()) {
                 mostExpense = expense;
             }
         }
-        System.out.println("Most expense");
+        System.out.println("Most expense:");
         System.out.println(mostExpense);
-        System.out.println("-------");
     }
 
     public void removeExpenseForIndex(int index, User user) {

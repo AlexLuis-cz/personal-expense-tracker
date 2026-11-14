@@ -12,7 +12,7 @@ public class AuthService {
 
         if (limitMonth <= 0) {
             System.out.println("Invalid value");
-            createAccount();
+            return createAccount();
         }
 
         User user = new User(limitMonth);

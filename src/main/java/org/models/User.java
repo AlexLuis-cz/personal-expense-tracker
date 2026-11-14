@@ -45,10 +45,10 @@ public class User {
 
     @Override
     public String toString() {
-        return String.format("---------------------%n" +
+        return String.format(
                 "Limit alert:%s %n" +
                 "Limit:%.2f%n" +
-                "Total spent:%.2f%n" +
-                "---------------------%n", this.getExpenseMeter(), this.limitMonth, (this.originalLimit - this.limitMonth));
+                "Total spent:%.2f%n",this.getExpenseMeter(), this.limitMonth, (this.originalLimit - this.limitMonth)
+        );
     }
 }
