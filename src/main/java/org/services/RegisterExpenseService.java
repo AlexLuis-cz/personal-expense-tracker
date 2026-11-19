@@ -1,5 +1,6 @@
 package org.services;
 
+import org.exceptions.FailedToCreateExpenseException;
 import org.models.Expense;
 import org.models.RegisterExpense;
 import org.models.User;
@@ -31,9 +32,7 @@ public class RegisterExpenseService implements RegisterExpense {
             return;
         }
 
-        System.out.println(
-                "It is not possible to enter numbers equal to or below zero. \n" +
-                        "or category and description empty.");
-        register(user);
+        throw new FailedToCreateExpenseException("It is not possible to enter numbers equal to or below zero. \n" +
+                "or category and description empty.");
     }
 }
