@@ -1,6 +1,6 @@
 package org.exceptions;
 
-public class FailedToCreateExpenseException extends RuntimeException{
+public class FailedToCreateExpenseException extends RuntimeException {
 
     public FailedToCreateExpenseException() {
     }

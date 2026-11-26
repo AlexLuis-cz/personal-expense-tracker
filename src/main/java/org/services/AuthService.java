@@ -1,5 +1,6 @@
 package org.services;
 
+import org.exceptions.NegativeValueException;
 import org.models.User;
 import org.repository.ExpenseRepository;
 import org.utils.InputUtils;
@@ -11,8 +12,7 @@ public class AuthService {
         double limitMonth = InputUtils.returnDouble();
 
         if (limitMonth <= 0) {
-            System.out.println("Invalid value");
-            return createAccount();
+            throw new NegativeValueException("Invalid value: below zero or zero");
         }
 
         User user = new User(limitMonth);

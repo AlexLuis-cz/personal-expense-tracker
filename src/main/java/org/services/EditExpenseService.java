@@ -1,5 +1,6 @@
 package org.services;
 
+import org.exceptions.NegativeValueException;
 import org.models.EditExpense;
 import org.models.User;
 import org.repository.ExpenseRepository;
@@ -60,8 +61,7 @@ public class EditExpenseService implements EditExpense {
                 System.out.print("New Value:");
                 double newValue = InputUtils.returnDouble();
                 if (newValue <= 0) {
-                    System.out.println("value invalid");
-                    break;
+                    throw new NegativeValueException("Invalid value:negative value");
                 }
 
                 double valueDifference = expenseRepository.getExpenses().get(expenseEdit - 1).getValue() - newValue;

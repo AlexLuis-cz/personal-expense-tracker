@@ -24,7 +24,7 @@ public class InputUtils {
         try {
             return INPUT.nextByte();
         } catch (InputMismatchException e) {
-            System.out.println("Enter a correct value");
+            System.out.print("Enter a correct value:");
             INPUT.nextLine();
         }
         return returnByte();

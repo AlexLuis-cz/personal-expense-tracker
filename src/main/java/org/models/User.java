@@ -47,8 +47,8 @@ public class User {
     public String toString() {
         return String.format(
                 "Limit alert:%s %n" +
-                "Limit:%.2f%n" +
-                "Total spent:%.2f%n",this.getExpenseMeter(), this.limitMonth, (this.originalLimit - this.limitMonth)
+                        "Limit:%.2f%n" +
+                        "Total spent:%.2f%n", this.getExpenseMeter(), this.limitMonth, (this.originalLimit - this.limitMonth)
         );
     }
 }

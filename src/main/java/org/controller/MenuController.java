@@ -1,6 +1,7 @@
 package org.controller;
 
 import org.exceptions.FailedToCreateExpenseException;
+import org.exceptions.NegativeValueException;
 import org.models.User;
 import org.repository.ExpenseRepository;
 import org.services.AuthService;
@@ -16,16 +17,23 @@ public class MenuController {
     private final AuthService AuthService = new AuthService();
     private final ExpenseRepository expenseRepository = new ExpenseRepository();
     private final EditExpenseService editExpenseService = new EditExpenseService();
+    private final Menu menu = new Menu();
 
     public void menuAuth() {
-        User user = AuthService.createAccount();
-        menu(user);
+        try {
+            User user = AuthService.createAccount();
+            menu(user);
+        } catch (NegativeValueException e) {
+            System.out.println(e.getMessage());
+            menuAuth();
+        }
     }
 
     public void menu(User user) {
         byte optionMenu = 1;
         while (optionMenu != 0) {
-            optionMenu = Menu.menuList();
+            optionMenu = menu.menuList();
+
             try {
                 switch (optionMenu) {
                     case 0:
@@ -50,12 +58,11 @@ public class MenuController {
                         System.out.printf("invalid value%n");
                         break;
                 }
-            } catch (FailedToCreateExpenseException e) {
+            } catch (FailedToCreateExpenseException | NegativeValueException e) {
                 System.out.println(e.getMessage());
             } catch (Exception e) {
                 System.out.println("unknown error:" + e.getMessage());
             }
         }
-
     }
 }
