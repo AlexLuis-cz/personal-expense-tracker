@@ -1,20 +1,24 @@
 package org.models;
 
-import java.time.LocalDate;
+import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class Expense {
     private String description;
     private String category;
     private double value;
-    private final LocalDate LOCAL_DATE;
-    private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private final String DATE;
 
-    public Expense(String description, String category, double value, LocalDate LOCAL_DATE) {
+    public Expense(String description, String category, double value) {
         this.description = description;
         this.category = category;
         this.value = value;
-        this.LOCAL_DATE = LOCAL_DATE;
+
+        //create expense date
+        SimpleDateFormat datePattern = new SimpleDateFormat("dd/MM/yyyy 'at' HH:mm");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(datePattern.toPattern());
+        this.DATE = LocalDateTime.now().format(formatter);
     }
 
     //Getters
@@ -22,13 +26,8 @@ public class Expense {
         return description;
     }
 
-
     public double getValue() {
         return value;
-    }
-
-    public String getLOCAL_DATE() {
-        return formatter.format(this.LOCAL_DATE);
     }
 
     //Setters
@@ -46,6 +45,6 @@ public class Expense {
 
     @Override
     public String toString() {
-        return String.format("Description:%s | Category:%s | Value:R$ %.2f | Date:%s", this.description, this.category, this.value, this.getLOCAL_DATE());
+        return String.format("Description: %s | Category: %s | Amount: R$ %.2f | Date: %s", this.description, this.category, this.value, DATE);
     }
 }

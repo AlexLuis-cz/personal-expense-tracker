@@ -1,6 +1,5 @@
 package org.services;
 
-import org.models.Expense;
 import org.models.RemoveExpense;
 import org.models.User;
 import org.repository.ExpenseRepository;
@@ -10,23 +9,26 @@ import org.view.RemoveTxt;
 public class RemoveExpenseService implements RemoveExpense {
 
     @Override
-    public void removeExpense(User user, ExpenseRepository expenseRepository) {
-        if (expenseRepository.getExpenses().isEmpty()) {
-            System.out.println("No expenses registered");
+    public void removeExpense(User user) {
+        ExpenseRepository expenseRepository = user.getExpenseRepository();
+
+        if (expenseRepository.getExpensesList().isEmpty()) {
+            System.out.println("No expenses have been recorded.");
             return;
         }
 
         expenseRepository.listExpenses(expenseRepository);
         System.out.print(RemoveTxt.removeInfoTxt());
-        int number = InputUtils.returnInt();
 
-        if (number - 1 >= expenseRepository.getExpenses().size() || number < 0 || number == 0) {
-            System.out.println("invalid value");
-            return;
+        int expenseNumber = InputUtils.returnInt();
+        expenseNumber--;
+
+        if (expenseNumber >= expenseRepository.getExpensesList().size() || expenseNumber <= 0) {
+            throw new IllegalArgumentException("Invalid expense number.");
         }
 
         //removendo
-        System.out.printf("Expense:%s removed%n", expenseRepository.getExpenses().get(number - 1).getDescription());
-        expenseRepository.removeExpenseForIndex(number - 1, user);
+        System.out.printf("Expense removed: %s%n", expenseRepository.getExpensesList().get(expenseNumber).getDescription());
+        expenseRepository.removeExpenseForIndex(expenseNumber, user);
     }
 }

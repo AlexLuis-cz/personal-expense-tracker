@@ -4,5 +4,9 @@ import org.repository.ExpenseRepository;
 
 public interface EditExpense {
 
-    void edit(User user, ExpenseRepository expenseRepository);
+    void editCategory(ExpenseRepository expenseRepository, int expenseEditNumber);
+
+    void editDescription(ExpenseRepository expenseRepository, int expenseEditNumber);
+
+    void editValueExpense(User user, ExpenseRepository expenseRepository, int expenseEditNumber);
 }

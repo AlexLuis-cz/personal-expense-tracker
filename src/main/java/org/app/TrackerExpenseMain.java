@@ -5,6 +5,6 @@ import org.controller.MenuController;
 public class TrackerExpenseMain {
     public static void main(String[] args) {
         MenuController menuController = new MenuController();
-        menuController.menuAuth();
+        menuController.menuAuth("==== Welcome! ====");
     }
 }

@@ -6,33 +6,30 @@ import org.models.RegisterExpense;
 import org.models.User;
 import org.utils.InputUtils;
 
-import java.time.LocalDate;
-
 public class RegisterExpenseService implements RegisterExpense {
 
     @Override
     public void register(User user) {
-        //create expense
-        System.out.print("Description:");
+        //create expensed
+        System.out.print("Description: ");
         String description = InputUtils.returnString();
 
-        System.out.print("Category:");
+        System.out.print("Category: ");
         String category = InputUtils.returnString();
 
-        System.out.print("Value:");
+        System.out.print("Amount: ");
         double value = InputUtils.returnDouble();
         InputUtils.returnString();
 
-        if (!description.isBlank() && !category.isBlank() && value > 0) {
+        if (!description.isBlank() && !category.isBlank() && value > 0 && Double.isFinite(value)) {
             //Expense registration with (Description, Category, Value, Monthly Limit, Current Data)
-            Expense expense = new Expense(description.strip(), category.strip(), value, LocalDate.now());
+            Expense expense = new Expense(description.strip(), category.strip(), value);
             user.reduceLimitMonth(value);
 
             user.getExpenseRepository().addExpense(expense);
             return;
         }
 
-        throw new FailedToCreateExpenseException("It is not possible to enter numbers equal to or below zero. \n" +
-                "or category and description empty.");
+        throw new FailedToCreateExpenseException("Enter a description, a category, and a positive, finite amount.");
     }
 }

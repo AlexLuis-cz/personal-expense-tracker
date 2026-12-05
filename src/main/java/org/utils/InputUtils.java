@@ -10,7 +10,7 @@ public class InputUtils {
         try {
             return INPUT.nextInt();
         } catch (InputMismatchException e) {
-            System.out.println("Enter a correct value");
+            System.out.println("Enter a valid number.");
             INPUT.nextLine();
         }
         return returnInt();
@@ -24,7 +24,7 @@ public class InputUtils {
         try {
             return INPUT.nextByte();
         } catch (InputMismatchException e) {
-            System.out.print("Enter a correct value:");
+            System.out.print("Enter a valid number: ");
             INPUT.nextLine();
         }
         return returnByte();
@@ -34,7 +34,7 @@ public class InputUtils {
         try {
             return INPUT.nextDouble();
         } catch (InputMismatchException e) {
-            System.out.print("Enter a correct value:");
+            System.out.print("Enter a valid number: ");
             INPUT.nextLine();
         }
         return returnDouble();

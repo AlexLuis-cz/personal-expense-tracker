@@ -4,15 +4,22 @@ import org.repository.ExpenseRepository;
 
 public class User {
 
+    private String email;
+    private String password;
     private ExpenseRepository expenseRepository;
     private ExpenseMeter expenseMeter;
     private double limitMonth;
-    private final double originalLimit;
+    private final double ORIGINALLIMIT;
 
-    public User(double limitMonth) {
+    public User(String email, String password, double limitMonth) {
+        this.email = email;
+        this.password = password;
+
         this.limitMonth = limitMonth;
-        this.originalLimit = limitMonth;
+        this.ORIGINALLIMIT = limitMonth;
+
         expenseMeter = ExpenseMeter.SAVE;
+        this.expenseRepository = new ExpenseRepository();
     }
 
     //Getters
@@ -20,35 +27,32 @@ public class User {
         return expenseRepository;
     }
 
-    public double getLimitMonth() {
-        return limitMonth;
+    public String getEmail() {
+        return email;
     }
 
-    public ExpenseMeter getExpenseMeter() {
-        return expenseMeter;
+    public String getPassword() {
+        return this.password;
     }
 
     //Setters
-    public void setExpenseRepository(ExpenseRepository expenseRepository) {
-        this.expenseRepository = expenseRepository;
-    }
-
     public void reduceLimitMonth(double expenseValue) {
         this.limitMonth -= expenseValue;
-        this.expenseMeter = ExpenseMeter.value(this.limitMonth, originalLimit);
+        this.expenseMeter = ExpenseMeter.value(this.limitMonth, ORIGINALLIMIT);
     }
 
     public void expandLimith(double expenseValueRemoved) {
         this.limitMonth += expenseValueRemoved;
-        this.expenseMeter = ExpenseMeter.value(this.limitMonth, originalLimit);
+        this.expenseMeter = ExpenseMeter.value(this.limitMonth, ORIGINALLIMIT);
     }
 
     @Override
     public String toString() {
         return String.format(
-                "Limit alert:%s %n" +
-                        "Limit:%.2f%n" +
-                        "Total spent:%.2f%n", this.getExpenseMeter(), this.limitMonth, (this.originalLimit - this.limitMonth)
+                "Email: %s%n" +
+                        "Budget status: %s%n" +
+                        "Remaining budget: %.2f%n" +
+                        "Total spent: %.2f%n", this.email, this.expenseMeter, this.limitMonth, (this.ORIGINALLIMIT - this.limitMonth)
         );
     }
 }

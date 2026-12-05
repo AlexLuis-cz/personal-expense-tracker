@@ -1,7 +1,9 @@
 package org.controller;
 
 import org.exceptions.FailedToCreateExpenseException;
-import org.exceptions.NegativeValueException;
+import org.exceptions.FailedToEditExpenseException;
+import org.exceptions.UserCreateException;
+import org.exceptions.UserNotFoundedException;
 import org.models.User;
 import org.repository.ExpenseRepository;
 import org.services.AuthService;
@@ -9,59 +11,113 @@ import org.services.EditExpenseService;
 import org.services.RegisterExpenseService;
 import org.services.RemoveExpenseService;
 import org.utils.InputUtils;
+import org.view.AuthViewer;
+import org.view.LoginCreateViewer;
 import org.view.Menu;
 
 public class MenuController {
-    private final RegisterExpenseService registerExpenseService = new RegisterExpenseService();
-    private final RemoveExpenseService removeExpenseService = new RemoveExpenseService();
-    private final AuthService AuthService = new AuthService();
-    private final ExpenseRepository expenseRepository = new ExpenseRepository();
-    private final EditExpenseService editExpenseService = new EditExpenseService();
-    private final Menu menu = new Menu();
+    private final RegisterExpenseService REGISTEREXPENSESERVICE = new RegisterExpenseService();
+    private final RemoveExpenseService REMOVEEXPENSESERVICE = new RemoveExpenseService();
+    private final AuthService AUTHSERVICE = new AuthService();
+    private final ExpenseRepository EXPENSEREPOSITORY = new ExpenseRepository();
+    private final EditExpenseService EDITEXPENSESERVICE = new EditExpenseService();
+    private final Menu MENU = new Menu();
 
-    public void menuAuth() {
-        try {
-            User user = AuthService.createAccount();
-            menu(user);
-        } catch (NegativeValueException e) {
-            System.out.println(e.getMessage());
-            menuAuth();
+    public void menuAuth(String welcome) {
+        String emailUser;
+        String passwordUser;
+        User user;
+
+        while (true) {
+            System.out.println(welcome);
+            LoginCreateViewer.printMenuAccount();
+            byte optionAuth = InputUtils.returnByte();
+
+            if (optionAuth == 0) break;
+
+            try {
+                InputUtils.returnString();
+                switch (optionAuth) {
+                    case 1:
+                        AuthViewer.loginViewer("Email: ");
+                        emailUser = InputUtils.returnString();
+
+                        AuthViewer.createViewer("Password: ");
+                        passwordUser = InputUtils.returnString();
+
+                        user = AUTHSERVICE.loginAccount(emailUser, passwordUser);
+                        menu(user);
+                        break;
+                    case 2:
+                        AuthViewer.createViewer("Email: ");
+                        emailUser = InputUtils.returnString();
+                        AuthService.verifyEmail(emailUser);
+
+                        AuthViewer.createViewer("Password: ");
+                        passwordUser = InputUtils.returnString();
+                        AuthService.verifyPassword(passwordUser);
+
+                        AuthViewer.limitMonthViewer();
+                        double limitMonth = InputUtils.returnDouble();
+
+                        if (!Double.isFinite(limitMonth) || limitMonth <= 0)
+                            throw new IllegalArgumentException("The monthly limit must be a positive, finite number.");
+
+                        user = AUTHSERVICE.createAccount(emailUser, passwordUser, limitMonth);
+                        menu(user);
+                        break;
+                    default:
+                        System.out.printf("Invalid menu option.%n");
+                        break;
+                }
+            } catch (IllegalArgumentException | UserCreateException | UserNotFoundedException e) {
+                System.out.println(e.getMessage());
+            } catch (Exception e) {
+                System.out.println("Unexpected error: " + e.getMessage());
+            }
         }
+        System.out.print("See you later!");
     }
 
-    public void menu(User user) {
-        byte optionMenu = 1;
-        while (optionMenu != 0) {
-            optionMenu = menu.menuList();
+    private void menu(User user) {
+        byte optionMenu;
+
+        while (true) {
+            System.out.print(MENU.menuList());
+            optionMenu = InputUtils.returnByte();
 
             try {
                 switch (optionMenu) {
                     case 0:
+                        System.exit(0);
                         break;
                     case 1:
                         InputUtils.returnString();
-                        registerExpenseService.register(user);
+                        REGISTEREXPENSESERVICE.register(user);
                         break;
                     case 2:
-                        removeExpenseService.removeExpense(user, user.getExpenseRepository());
+                        REMOVEEXPENSESERVICE.removeExpense(user);
                         break;
                     case 3:
-                        expenseRepository.listExpenses(user.getExpenseRepository());
+                        EXPENSEREPOSITORY.listExpenses(user.getExpenseRepository());
                         break;
                     case 4:
-                        editExpenseService.edit(user, user.getExpenseRepository());
+                        EDITEXPENSESERVICE.edit(user);
                         break;
                     case 5:
                         System.out.print(user);
                         break;
+                    case 6:
+                        InputUtils.returnString();
+                        return;
                     default:
-                        System.out.printf("invalid value%n");
+                        System.out.printf("Invalid menu option.%n");
                         break;
                 }
-            } catch (FailedToCreateExpenseException | NegativeValueException e) {
+            } catch (FailedToCreateExpenseException | IllegalArgumentException | FailedToEditExpenseException e) {
                 System.out.println(e.getMessage());
             } catch (Exception e) {
-                System.out.println("unknown error:" + e.getMessage());
+                System.out.println("Unexpected error: " + e.getMessage());
             }
         }
     }
