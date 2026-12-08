@@ -20,7 +20,7 @@ public class EditExpenseService implements EditExpense {
         System.out.println("-------------");
 
         System.out.print("Enter the number of the expense to edit: ");
-        int expenseEditNumber = InputUtils.returnByte();
+        int expenseEditNumber = InputUtils.returnInt();
         --expenseEditNumber;
 
         if (expenseEditNumber >= expenseRepository.getExpensesList().size() || expenseEditNumber < 0) {

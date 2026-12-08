@@ -23,7 +23,7 @@ public class RemoveExpenseService implements RemoveExpense {
         int expenseNumber = InputUtils.returnInt();
         expenseNumber--;
 
-        if (expenseNumber >= expenseRepository.getExpensesList().size() || expenseNumber <= 0) {
+        if (expenseNumber >= expenseRepository.getExpensesList().size() || expenseNumber < 0) {
             throw new IllegalArgumentException("Invalid expense number.");
         }
 

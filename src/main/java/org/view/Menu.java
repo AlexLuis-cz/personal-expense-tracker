@@ -1,24 +1,16 @@
 package org.view;
 
-public class Menu {
+import java.util.Locale;
+import java.util.ResourceBundle;
 
-    public String menuList() {
-        return """     
-                ----------------------------
-                0: Exit\
-                
-                1: Register an expense\
-                
-                2: Remove an expense\
-                
-                3: Show expenses\
-                
-                4: Edit an expense\
-                
-                5: Show monthly budget\
-                
-                6: Log out
-                ----------------------------
-                Option: """;
+public class Menu {
+    private final static ResourceBundle RESOURCE_BUNDLE = ResourceBundle.getBundle("messages", Locale.getDefault());
+
+    public static String menuList() {
+        return RESOURCE_BUNDLE.getString("menu");
+    }
+
+    public static String welcomeMessage() {
+        return RESOURCE_BUNDLE.getString("welcome");
     }
 }

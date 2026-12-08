@@ -1,6 +1,5 @@
 package org.models;
 
-import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -16,9 +15,8 @@ public class Expense {
         this.value = value;
 
         //create expense date
-        SimpleDateFormat datePattern = new SimpleDateFormat("dd/MM/yyyy 'at' HH:mm");
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(datePattern.toPattern());
-        this.DATE = LocalDateTime.now().format(formatter);
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+        this.DATE = formatter.format(LocalDateTime.now());
     }
 
     //Getters

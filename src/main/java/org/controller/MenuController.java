@@ -21,15 +21,13 @@ public class MenuController {
     private final AuthService AUTHSERVICE = new AuthService();
     private final ExpenseRepository EXPENSEREPOSITORY = new ExpenseRepository();
     private final EditExpenseService EDITEXPENSESERVICE = new EditExpenseService();
-    private final Menu MENU = new Menu();
 
-    public void menuAuth(String welcome) {
+    public void menuAuth() {
         String emailUser;
         String passwordUser;
         User user;
 
         while (true) {
-            System.out.println(welcome);
             LoginCreateViewer.printMenuAccount();
             byte optionAuth = InputUtils.returnByte();
 
@@ -50,11 +48,11 @@ public class MenuController {
                         break;
                     case 2:
                         AuthViewer.createViewer("Email: ");
-                        emailUser = InputUtils.returnString();
+                        emailUser = InputUtils.returnString().strip().toLowerCase();
                         AuthService.verifyEmail(emailUser);
 
                         AuthViewer.createViewer("Password: ");
-                        passwordUser = InputUtils.returnString();
+                        passwordUser = InputUtils.returnString().strip();
                         AuthService.verifyPassword(passwordUser);
 
                         AuthViewer.limitMonthViewer();
@@ -83,7 +81,7 @@ public class MenuController {
         byte optionMenu;
 
         while (true) {
-            System.out.print(MENU.menuList());
+            System.out.print(Menu.menuList());
             optionMenu = InputUtils.returnByte();
 
             try {

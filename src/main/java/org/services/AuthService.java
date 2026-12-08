@@ -26,7 +26,7 @@ public class AuthService implements SaveUser {
 
     public User loginAccount(String email, String password) {
         for (User user : UserRepository.getUserList()) {
-            if (user.getEmail().equals(email) && user.getPassword().equals(password)) {
+            if (user.getEmail().equals(email.toLowerCase().strip()) && user.getPassword().equals(password)) {
                 return user;
             }
         }
@@ -34,10 +34,8 @@ public class AuthService implements SaveUser {
     }
 
     public static void verifyEmail(String email) {
-        for (char checkAt : email.toCharArray()) {
-            if (checkAt == '@') {
-                return;
-            }
+        if (email.contains("@gmail.com")) {
+            return;
         }
 
         throw new IllegalArgumentException("Enter a valid email address.");
