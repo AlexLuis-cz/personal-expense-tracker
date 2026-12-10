@@ -4,6 +4,8 @@ import org.exceptions.FailedToCreateExpenseException;
 import org.exceptions.FailedToEditExpenseException;
 import org.exceptions.UserCreateException;
 import org.exceptions.UserNotFoundedException;
+import org.models.RegisterExpense;
+import org.models.RemoveExpense;
 import org.models.User;
 import org.repository.ExpenseRepository;
 import org.services.AuthService;
@@ -16,11 +18,11 @@ import org.view.LoginCreateViewer;
 import org.view.Menu;
 
 public class MenuController {
-    private final RegisterExpenseService REGISTEREXPENSESERVICE = new RegisterExpenseService();
-    private final RemoveExpenseService REMOVEEXPENSESERVICE = new RemoveExpenseService();
-    private final AuthService AUTHSERVICE = new AuthService();
-    private final ExpenseRepository EXPENSEREPOSITORY = new ExpenseRepository();
-    private final EditExpenseService EDITEXPENSESERVICE = new EditExpenseService();
+    private final RegisterExpense REGISTER_EXPENSE = new RegisterExpenseService();
+    private final AuthService AUTH_SERVICE = new AuthService();
+    private final RemoveExpense REMOVE_EXPENSE = new RemoveExpenseService();
+    private final ExpenseRepository EXPENSE_LIST = new ExpenseRepository();
+    private final EditExpenseService EDIT_EXPENSESERVICE = new EditExpenseService();
 
     public void menuAuth() {
         String emailUser;
@@ -43,7 +45,7 @@ public class MenuController {
                         AuthViewer.createViewer("Password: ");
                         passwordUser = InputUtils.returnString();
 
-                        user = AUTHSERVICE.loginAccount(emailUser, passwordUser);
+                        user = AUTH_SERVICE.loginAccount(emailUser, passwordUser);
                         menu(user);
                         break;
                     case 2:
@@ -61,7 +63,7 @@ public class MenuController {
                         if (!Double.isFinite(limitMonth) || limitMonth <= 0)
                             throw new IllegalArgumentException("The monthly limit must be a positive, finite number.");
 
-                        user = AUTHSERVICE.createAccount(emailUser, passwordUser, limitMonth);
+                        user = AUTH_SERVICE.createAccount(emailUser, passwordUser, limitMonth);
                         menu(user);
                         break;
                     default:
@@ -91,16 +93,16 @@ public class MenuController {
                         break;
                     case 1:
                         InputUtils.returnString();
-                        REGISTEREXPENSESERVICE.register(user);
+                        REGISTER_EXPENSE.register(user);
                         break;
                     case 2:
-                        REMOVEEXPENSESERVICE.removeExpense(user);
+                        REMOVE_EXPENSE.removeExpense(user);
                         break;
                     case 3:
-                        EXPENSEREPOSITORY.listExpenses(user.getExpenseRepository());
+                        EXPENSE_LIST.listExpenses(user.getExpenseRepository());
                         break;
                     case 4:
-                        EDITEXPENSESERVICE.edit(user);
+                        EDIT_EXPENSESERVICE.edit(user);
                         break;
                     case 5:
                         System.out.print(user);

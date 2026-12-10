@@ -6,6 +6,9 @@ import org.models.SaveUser;
 import org.models.User;
 import org.repository.UserRepository;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 public class AuthService implements SaveUser {
 
     public User createAccount(String email, String password, double limitMonth) {
@@ -16,11 +19,10 @@ public class AuthService implements SaveUser {
                 }
             }
         }
-
         //creat user and add User repository
         User user = new User(email, password, limitMonth);
-        addDT(user);
 
+        addUserInRepository(user);
         return user;
     }
 
@@ -34,11 +36,13 @@ public class AuthService implements SaveUser {
     }
 
     public static void verifyEmail(String email) {
-        if (email.contains("@gmail.com")) {
-            return;
-        }
+        String regex = "\\b[A-Z0-9._%-]+@[A-Z0-9.-]+\\.[A-Z]{2,4}\\b";
+        Pattern pattern = Pattern.compile(regex, Pattern.CASE_INSENSITIVE);
+        Matcher matcher = pattern.matcher(email);
 
-        throw new IllegalArgumentException("Enter a valid email address.");
+        if (!matcher.matches()){
+            throw new IllegalArgumentException("Enter a valid email address.");
+        }
     }
 
     public static void verifyPassword(String password) {
@@ -49,7 +53,7 @@ public class AuthService implements SaveUser {
     }
 
     @Override
-    public void addDT(User user) {
+    public void addUserInRepository(User user) {
         UserRepository.addUser(user);
     }
 }

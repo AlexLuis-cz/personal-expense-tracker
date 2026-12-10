@@ -2,5 +2,5 @@ package org.models;
 
 public interface SaveUser {
 
-    void addDT(User user);
+    void addUserInRepository(User user);
 }

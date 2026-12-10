@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class ExpenseRepository {
-    private final List<Expense> expenses = new ArrayList<Expense>();
+    private List<Expense> expenses = new ArrayList<Expense>();
 
     //Add
     public void addExpense(Expense expense) {
@@ -19,23 +19,23 @@ public final class ExpenseRepository {
         return expenses;
     }
 
-    public void listExpenses(ExpenseRepository expenseRepository) {
-        int counter = 0;
+    public void listExpenses(ExpenseRepository expenseList) {
+        int counterExpenses = 0;
 
-        if (expenseRepository.expenses.isEmpty()) {
+        if (expenseList.expenses.isEmpty()) {
             System.out.println("No expenses have been recorded.");
             return;
         }
 
         System.out.println("-------");
         System.out.println("Expenses:");
-        for (Expense expense : expenseRepository.getExpensesList()) {
-            System.out.println(++counter + ". " + expense);
+        for (Expense expense : expenseList.getExpensesList()) {
+            System.out.println(++counterExpenses + ". " + expense);
         }
 
-        Expense mostExpense = mostExpenseSearch(expenseRepository);
+        Expense mostExpenseInList = mostExpenseSearch(expenseList);
         System.out.print("Largest expense: ");
-        System.out.println(mostExpense);
+        System.out.println(mostExpenseInList);
     }
 
     private Expense mostExpenseSearch(ExpenseRepository expenseRepository) {
